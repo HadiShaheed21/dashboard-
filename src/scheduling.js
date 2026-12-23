@@ -1,0 +1,4 @@
+export const localDate=(shift=0)=>{const date=new Date();date.setDate(date.getDate()+shift);const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);return `${parts.find(x=>x.type==='year').value}-${parts.find(x=>x.type==='month').value}-${parts.find(x=>x.type==='day').value}`};
+export const readableTime=value=>new Date(`2026-01-01T${value}:00`).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true});
+const minutes=value=>Number(value.slice(0,2))*60+Number(value.slice(3));
+export const freeSlot=(bookings,date,time,duration=50,ignore)=>!bookings.some(item=>item.id!==ignore&&item.date===date&&item.status!=='Cancelled'&&minutes(time)<minutes(item.time)+item.duration&&minutes(item.time)<minutes(time)+duration);

@@ -1,0 +1,9 @@
+export type Id = string | number;
+export type Patient = {id:string;name:string;initials:string;tone:string;mood:string;checkins:number;progress:number;note:string};
+export type Appointment = {id:Id;patientId:string;date:string;time:string;type:string;duration:number;mode:'Online'|'In person';fee:number;payment:'Paid'|'Awaiting';status:'Pending'|'Confirmed'|'Completed'|'Cancelled'};
+export type SessionNote = {id:Id;patientId:string;bookingId?:Id;date:string;text:string;approved:boolean};
+export type ActivityAssignment = {id:Id;patientId:string;activityId:string;frequency:string;status:'Assigned'|'Completed'|'Partially completed'|'Skipped'|'Need help';created:string;reason?:string};
+export type CheckIn = {id:Id;patientId:string;date:string;mood:string;sleep:string;stress:string;reflection:string;shared:boolean};
+export type FollowUp = {id:Id;patientId:string;reason:string;due:string;status:'Open'|'Completed'};
+export type WaitlistEntry = {id:Id;name:string;preference:string};
+export type DemoStore = {patients:Patient[];bookings:Appointment[];notes:SessionNote[];assignments:ActivityAssignment[];checkins:CheckIn[];followups:FollowUp[];waitlist:WaitlistEntry[]};

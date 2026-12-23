@@ -1,0 +1,43 @@
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+.next/
+out/
+coverage/
+.turbo/
+*.tsbuildinfo
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.mobileprovision
+*.keystore
+credentials.json
+service-account*.json
+secrets.json
+.npmrc
+
+# Local patient exports and private data
+patient-data/
+private-data/
+exports/
+*.sqlite
+*.sqlite3
+*.db
+*.csv
+*.xlsx
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
